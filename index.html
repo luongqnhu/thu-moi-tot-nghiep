@@ -1,42 +1,155 @@
 
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thiệp mời tốt nghiệp</title>
 
+    <meta name="theme-color" content="#f2ece2">
+    <meta name="description" content="Thiệp mời lễ tốt nghiệp của Quỳnh Như">
+
+    <title>Thiệp mời lễ tốt nghiệp - Quỳnh Như</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
 
-    <!-- MÀN HÌNH THIỆP ĐÓNG -->
+    <!-- =====================================
+         TRẠNG THÁI 1 + 2: THIỆP ĐÓNG VÀ MỞ CUỘN
+    ====================================== -->
+
     <section class="cover" id="cover">
 
         <div class="cover-content">
 
-            <p class="subtitle">THIỆP MỜI LỄ TỐT NGHIỆP</p>
+            <!-- TIÊU ĐỀ -->
+            <header class="cover-header">
 
-            <div class="diploma">
+                <div class="decorative-line">
+                    <span></span>
+                    <i>◇</i>
+                    <span></span>
+                </div>
+
+                <h2 class="subtitle">
+                    THIỆP MỜI LỄ TỐT NGHIỆP
+                </h2>
+
+            </header>
+
+
+            <!-- TẤM THIỆP -->
+            <div class="diploma" id="diploma">
+
                 <div class="diploma-content">
-                    <img src="assets/images/portrait.jpg" alt="Ảnh tốt nghiệp">
 
-                    <h1>Quỳnh Như</h1>
-                    <p>Bốn năm khép lại trong một khoảnh khắc chuyển tua.</p>
+                    <!-- ẢNH CHÂN DUNG -->
+                    <div class="portrait-wrapper">
+
+                        <img
+                            src="assets/images/1798466173618-45e742a69e.webp"
+                            alt="Ảnh tốt nghiệp Quỳnh Như"
+                        >
+
+                        <div class="photo-seal">
+                            <span>◇</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TÊN VÀ THÔNG TIN -->
+                    <div class="diploma-main">
+
+                        <p class="diploma-label">
+                            LỄ TỐT NGHIỆP
+                        </p>
+
+                        <h1>Quỳnh Như</h1>
+
+                        <p class="student-code">
+                            DH38LK04
+                            <span>•</span>
+                            <strong>2026</strong>
+                        </p>
+
+                        <div class="diploma-divider"></div>
+
+                        <p class="degree">
+                            Kính mời bạn tới dự buổi lễ
+                        </p>
+
+                    </div>
+
+
+                    <!-- CHÂN THIỆP -->
+                    <div class="diploma-footer">
+
+                        <div class="monogram">
+                            QN
+                        </div>
+
+                        <div class="graduate-signature">
+
+                            <small>TÂN CỬ NHÂN</small>
+
+                            <strong>Quỳnh Như</strong>
+
+                            <span></span>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <div class="scroll-roll">
-                    <span class="ribbon"></span>
+
+                <!-- CUỘN BẰNG -->
+                <div class="scroll-roll" id="scrollRoll">
+
+                    <div class="roll-left">
+                        <span></span>
+                    </div>
+
+                    <div class="roll-right">
+                        <span></span>
+                    </div>
+
+                    <div class="ribbon">
+                        <span></span>
+                    </div>
+
                 </div>
+
             </div>
 
-            <div class="event-intro">
-                <h2>LỄ TỐT NGHIỆP</h2>
-                <p>Thứ Sáu, ngày 16 tháng 01 năm 2026 · 13:30</p>
 
-                <button id="openInvitation">
+            <!-- THÔNG TIN BUỔI LỄ -->
+            <div class="event-intro">
+
+                <h2>LỄ TỐT NGHIỆP</h2>
+
+                <p class="event-date">
+                    Thứ Sáu, ngày 16 tháng 01 năm 2026 · 13:30
+                </p>
+
+                <button
+                    type="button"
+                    id="openInvitation">
+
                     MỞ CUỘN BẰNG
+
                 </button>
+
             </div>
 
         </div>
@@ -44,134 +157,420 @@
     </section>
 
 
-    <!-- NỘI DUNG THIỆP -->
+
+    <!-- =====================================
+         TRẠNG THÁI 3: NỘI DUNG THIỆP HOÀN CHỈNH
+    ====================================== -->
+
     <main id="invitation" class="invitation">
 
+        <!-- LỜI NGỎ -->
         <section class="invitation-section reveal">
+
             <h2>LỜI NGỎ</h2>
+
             <div class="paper">
+
                 <p>
                     Ngày đầu tiên bước vào giảng đường,
                     mình mang theo một cuốn vở trắng
                     và rất nhiều bỡ ngỡ.
                 </p>
+
                 <p>
-                    Bốn năm sau, cuốn vở ấy đã kín chữ.
+                    Bốn năm sau, cuốn vở ấy đã kín chữ,
+                    và những gương mặt đi cùng mình
+                    suốt chặng đường đó là điều mình quý nhất.
+                </p>
+
+                <p>
+                    Giây phút mình nhận tấm bằng đầu tiên,
+                    mình mong được ngẩng lên và thấy bạn ở đó.
                     Kính mời bạn đến chung vui cùng mình.
                 </p>
-                <p class="signature">Trân trọng, Quỳnh Như</p>
+
+                <p class="signature">
+                    Trân trọng, Quỳnh Như
+                </p>
+
             </div>
+
         </section>
 
+
+        <!-- KHOẢNH KHẮC -->
         <section class="invitation-section reveal">
+
             <h2>KHOẢNH KHẮC</h2>
+
             <div class="photo-gallery">
-                <img src="assets/images/photo-1.jpg" alt="Khoảnh khắc 1">
-                <img src="assets/images/photo-2.jpg" alt="Khoảnh khắc 2">
-                <img src="assets/images/photo-3.jpg" alt="Khoảnh khắc 3">
+
+                <img src="assets/images/photo-1.jpg"
+                     alt="Khoảnh khắc tốt nghiệp 1"
+                     loading="lazy">
+
+                <img src="assets/images/photo-2.jpg"
+                     alt="Khoảnh khắc tốt nghiệp 2"
+                     loading="lazy">
+
+                <img src="assets/images/photo-3.jpg"
+                     alt="Khoảnh khắc tốt nghiệp 3"
+                     loading="lazy">
+
             </div>
+
+            <p class="gallery-caption">
+                Chạm vào ảnh để lưu giữ kỷ niệm.
+            </p>
+
         </section>
 
+
+        <!-- ĐÔI LỜI -->
         <section class="invitation-section reveal">
+
             <h2>ĐÔI LỜI</h2>
+
             <div class="paper quote">
+
                 <p>Học để biết mình còn chưa biết.</p>
+
                 <p>Ra trường để bắt đầu học thật.</p>
+
                 <span>QUỲNH NHƯ · 2026</span>
+
             </div>
+
         </section>
 
+
+        <!-- BUỔI LỄ -->
         <section class="invitation-section reveal">
+
             <h2>BUỔI LỄ</h2>
-            <div class="paper">
+
+            <div class="paper ceremony">
+
+                <p class="ceremony-label">
+                    TRÂN TRỌNG KÍNH MỜI BẠN TỚI DỰ
+                </p>
+
                 <h3>LỄ TRAO BẰNG TỐT NGHIỆP</h3>
-                <p>16 · THÁNG 01 · 2026</p>
-                <p>13:30</p>
-                <p>Hội trường lớn</p>
+
+                <div class="ceremony-date">
+                    <strong>16</strong>
+                    <span>THÁNG 01 · 2026</span>
+                    <small>THỨ SÁU</small>
+                </div>
+
+                <div class="ceremony-time">
+                    <small>VÀO LÚC</small>
+                    <strong>13:30</strong>
+                </div>
+
+                <div class="ceremony-place">
+                    <small>TẠI</small>
+                    <p>Hội trường lớn</p>
+                </div>
+
             </div>
+
         </section>
 
+
+        <!-- LỊCH -->
         <section class="invitation-section reveal">
+
+            <h2>THÁNG 1 · NĂM 2026</h2>
+
+            <div class="paper calendar">
+
+                <div class="calendar-heading">
+                    <span>THÁNG 1</span>
+                    <span>NĂM 2026</span>
+                </div>
+
+                <div class="calendar-grid">
+
+                    <span>T2</span>
+                    <span>T3</span>
+                    <span>T4</span>
+                    <span>T5</span>
+                    <span>T6</span>
+                    <span>T7</span>
+                    <span>CN</span>
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span>1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
+
+                    <span>5</span>
+                    <span>6</span>
+                    <span>7</span>
+                    <span>8</span>
+                    <span>9</span>
+                    <span>10</span>
+                    <span>11</span>
+
+                    <span>12</span>
+                    <span>13</span>
+                    <span>14</span>
+                    <span>15</span>
+                    <span class="selected-day">16</span>
+                    <span>17</span>
+                    <span>18</span>
+
+                    <span>19</span>
+                    <span>20</span>
+                    <span>21</span>
+                    <span>22</span>
+                    <span>23</span>
+                    <span>24</span>
+                    <span>25</span>
+
+                    <span>26</span>
+                    <span>27</span>
+                    <span>28</span>
+                    <span>29</span>
+                    <span>30</span>
+                    <span>31</span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHƯƠNG TRÌNH -->
+        <section class="invitation-section reveal">
+
             <h2>CHƯƠNG TRÌNH</h2>
+
             <div class="paper">
+
                 <h3>Trình tự buổi lễ</h3>
-                <p>I. Khai mạc buổi lễ — 13:00</p>
-                <p>II. Trao bằng tốt nghiệp — 14:30</p>
-                <p>III. Chụp ảnh cùng gia đình — 15:00</p>
-                <p>IV. Lưu niệm cùng bạn bè — 15:30</p>
+
+                <p class="program-subtitle">
+                    4 mục · 13:00 – 15:30
+                </p>
+
+                <div class="program-list">
+
+                    <p>
+                        <span>I</span>
+                        Khai mạc buổi lễ
+                        <strong>13:00</strong>
+                    </p>
+
+                    <p>
+                        <span>II</span>
+                        Trao bằng tốt nghiệp
+                        <strong>14:30</strong>
+                    </p>
+
+                    <p>
+                        <span>III</span>
+                        Chụp ảnh cùng gia đình
+                        <strong>15:00</strong>
+                    </p>
+
+                    <p>
+                        <span>IV</span>
+                        Lưu niệm cùng bạn bè
+                        <strong>15:30</strong>
+                    </p>
+
+                </div>
+
             </div>
+
         </section>
 
+
+        <!-- ĐƯỜNG ĐẾN -->
         <section class="invitation-section reveal">
+
             <h2>ĐƯỜNG ĐẾN</h2>
-            <div class="paper">
+
+            <div class="paper location-card">
+
                 <h3>Hội trường lớn</h3>
+
                 <p>56 Hoàng Diệu 2</p>
-                <a href="https://www.google.com/maps" target="_blank">
-                    CHỈ ĐƯỜNG
-                </a>
+
+                <div class="map-placeholder">
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=56+Hoang+Dieu+2"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        CHỈ ĐƯỜNG
+
+                    </a>
+                </div>
+
+                <small>Chạm vào chỉ đường để mở bản đồ.</small>
+
             </div>
+
         </section>
 
+
+        <!-- PHÚC ĐÁP -->
         <section class="invitation-section reveal">
+
             <h2>PHÚC ĐÁP</h2>
+
             <div class="paper">
+
                 <h3>Xin vui lòng phúc đáp</h3>
-                <p>Mong có sự xác nhận tham dự của bạn!</p>
+
+                <p class="form-description">
+                    Mong có sự xác nhận tham dự của bạn
+                    để mình có sự đón tiếp chu đáo nhất nhé!
+                </p>
 
                 <form id="rsvpForm">
-                    <input type="text" placeholder="Tên của bạn" required>
 
-                    <select required>
+                    <label for="guestName">TÊN CỦA BẠN</label>
+
+                    <input
+                        type="text"
+                        id="guestName"
+                        placeholder="Nhập tên của bạn"
+                        required>
+
+                    <label for="attendance">BẠN SẼ THAM DỰ?</label>
+
+                    <select id="attendance" required>
+
                         <option value="">Chọn câu trả lời</option>
-                        <option>Tham dự</option>
-                        <option>Không tham dự</option>
-                        <option>Chưa chắc</option>
+                        <option value="Tham dự">Tham dự</option>
+                        <option value="Không tham dự">Không tham dự</option>
+                        <option value="Chưa chắc">Chưa chắc</option>
+
                     </select>
 
-                    <button type="submit">GỬI XÁC NHẬN</button>
+                    <button type="submit">
+                        GỬI XÁC NHẬN
+                    </button>
+
                 </form>
+
             </div>
+
         </section>
 
+
+        <!-- LƯU BÚT -->
         <section class="invitation-section reveal">
+
             <h2>LƯU BÚT</h2>
+
             <div class="paper">
+
                 <h3>Đôi dòng lưu bút</h3>
-                <textarea placeholder="Viết lời chúc của bạn..."></textarea>
-                <button type="button">GỬI LỜI CHÚC</button>
+
+                <p class="form-description">
+                    Trang lưu bút còn để trống.
+                    Bạn viết dòng đầu tiên nhé.
+                </p>
+
+                <textarea
+                    id="guestMessage"
+                    placeholder="Viết lời chúc của bạn...">
+                </textarea>
+
+                <button type="button" id="sendMessage">
+                    GỬI LỜI CHÚC
+                </button>
+
             </div>
+
         </section>
 
+
+        <!-- GIẢI ĐÁP -->
         <section class="invitation-section reveal">
+
             <h2>GIẢI ĐÁP</h2>
+
             <div class="paper">
+
+                <h3>Giải đáp thắc mắc</h3>
+
                 <details>
-                    <summary>Khách có được tham dự buổi lễ không?</summary>
-                    <p>Tất nhiên rồi ạ! Rất mong được gặp bạn.</p>
+                    <summary>
+                        Khách có được tham dự buổi lễ trong Hội trường không?
+                    </summary>
+
+                    <p>
+                        Tất nhiên rồi ạ! Rất mong được gặp bạn
+                        và cùng chia sẻ khoảnh khắc đặc biệt này.
+                    </p>
                 </details>
+
                 <details>
                     <summary>Gửi xe ở đâu?</summary>
-                    <p>Bạn có thể gửi xe tại cổng phụ.</p>
+
+                    <p>
+                        Bạn có thể gửi xe tại khu vực cổng phụ.
+                    </p>
                 </details>
+
             </div>
+
         </section>
 
+
+        <!-- LỜI CẢM ƠN -->
         <section class="invitation-section reveal">
+
             <h2>LỜI CẢM ƠN</h2>
-            <div class="paper quote">
+
+            <div class="paper thank-you">
+
                 <h3>Cảm ơn bạn</h3>
+
                 <p>
                     Cảm ơn bạn đã đồng hành cùng mình
-                    suốt bốn năm qua.
+                    suốt bốn năm, từ trang vở trắng đầu tiên
+                    tới tấm bằng hôm nay.
                 </p>
-                <p>Mong được gặp bạn trong ngày trọng đại này.</p>
-                <span>Trân trọng, Quỳnh Như</span>
+
+                <p>
+                    Mong được gặp bạn trong ngày trọng đại này.
+                </p>
+
+                <div class="thank-signature">
+                    <small>Trân trọng,</small>
+                    <strong>Quỳnh Như</strong>
+                </div>
+
+                <small class="thank-date">
+                    16.01.2026 · 13:30 · Hội trường lớn
+                </small>
+
             </div>
+
         </section>
+
+
+        <footer class="page-footer">
+            HẸN GẶP BẠN Ở BUỔI LỄ
+        </footer>
 
     </main>
 
+
+    <!-- JAVASCRIPT -->
     <script src="assets/js/main.js"></script>
+
 </body>
 </html>
