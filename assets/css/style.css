@@ -1,0 +1,275 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f2ece2;
+    color: #29251f;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+}
+
+/* COVER */
+.cover {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 25px,
+            rgba(154, 125, 69, 0.035) 26px,
+            transparent 28px
+        ),
+        #f2ece2;
+}
+
+.cover-content {
+    width: 100%;
+    max-width: 540px;
+    text-align: center;
+}
+
+.subtitle {
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.diploma {
+    position: relative;
+    background: #faf8f3;
+    padding: 25px;
+    border: 1px solid #bcae8d;
+    min-height: 280px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.diploma-content {
+    border: 1px solid #d6c9ac;
+    padding: 15px;
+}
+
+.diploma-content img {
+    width: 95px;
+    height: 125px;
+    object-fit: cover;
+    border: 1px solid #bcae8d;
+}
+
+.diploma-content h1 {
+    font-size: 32px;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+/* CUỘN BẰNG */
+.scroll-roll {
+    position: absolute;
+    height: 48px;
+    left: -15px;
+    right: -15px;
+    bottom: -20px;
+    border-radius: 30px;
+    background: linear-gradient(
+        to bottom,
+        #fffdf8,
+        #d9d2c5,
+        #fffdf8
+    );
+    border: 1px solid #bcae8d;
+    box-shadow: 0 7px 10px rgba(0,0,0,.15);
+}
+
+.ribbon {
+    position: absolute;
+    width: 35px;
+    height: 65px;
+    background: #7a2432;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 8px;
+}
+
+/* BUTTON */
+button {
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid #7a2432;
+    border-radius: 30px;
+    padding: 13px 35px;
+    color: #7a2432;
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #7a2432;
+    color: white;
+}
+
+.event-intro {
+    margin-top: 145px;
+}
+
+.event-intro h2 {
+    letter-spacing: 3px;
+    font-size: 20px;
+}
+
+.event-intro p {
+    color: #7a2432;
+    margin-top: 8px;
+}
+
+/* INVITATION */
+.invitation {
+    max-width: 650px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.invitation-section {
+    margin-bottom: 55px;
+    text-align: center;
+}
+
+.invitation-section > h2 {
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: normal;
+    margin-bottom: 15px;
+    color: #9a7d45;
+}
+
+.paper {
+    background: #faf8f3;
+    border: 1px solid #c9bea6;
+    outline: 1px solid rgba(154,125,69,.25);
+    outline-offset: 5px;
+    padding: 30px 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.05);
+    text-align: left;
+}
+
+.paper h3 {
+    text-align: center;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.paper p {
+    margin-bottom: 12px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+}
+
+.quote {
+    text-align: center;
+    font-style: italic;
+}
+
+.quote span {
+    display: block;
+    margin-top: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ALBUM */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.photo-gallery img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 5px solid #faf8f3;
+    box-shadow: 0 4px 10px rgba(0,0,0,.12);
+}
+
+/* FORM */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: transparent;
+    border: 1px solid #c9bea6;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.paper button {
+    width: 100%;
+    background: #7a2432;
+    color: white;
+}
+
+/* FAQ */
+details {
+    padding: 15px 0;
+    border-bottom: 1px solid #d6c9ac;
+}
+
+summary {
+    cursor: pointer;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .cover-content {
+        max-width: 360px;
+    }
+
+    .event-intro {
+        margin-top: 120px;
+    }
+
+    .invitation {
+        padding: 35px 25px;
+    }
+
+    .paper {
+        padding: 22px 18px;
+    }
+
+    .photo-gallery {
+        gap: 5px;
+    }
+}
