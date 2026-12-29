@@ -1,6 +1,6 @@
 
 /* ==========================================
-   01. GLOBAL
+   01. GLOBAL SETTINGS
 ========================================== */
 
 * {
@@ -10,11 +10,11 @@
 }
 
 :root {
-    --bg: #f2ece2;
-    --paper: #faf8f3;
-    --gold: #bcae8d;
-    --border: #d6c9ac;
-    --burgundy: #7a2432;
+    --background: #f1ece1;
+    --paper: #faf9f4;
+    --gold: #b9ad8d;
+    --gold-light: #d8cfb9;
+    --burgundy: #792438;
     --text: #29251f;
     --muted: #777064;
 }
@@ -25,14 +25,16 @@ html {
 
 body {
     font-family: "Noto Serif", serif;
-    background: var(--bg);
+    background: var(--background);
     color: var(--text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -47,7 +49,7 @@ img {
 
 
 /* ==========================================
-   02. COVER
+   02. COVER BACKGROUND
 ========================================== */
 
 .cover {
@@ -56,10 +58,10 @@ img {
     min-height: 100svh;
 
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
-    padding: 25px 20px;
+    padding: 35px 20px;
 
     background:
         repeating-linear-gradient(
@@ -69,7 +71,7 @@ img {
             rgba(154,125,69,.035) 26px,
             transparent 28px
         ),
-        var(--bg);
+        var(--background);
 
     transition: opacity .5s ease;
 }
@@ -87,14 +89,24 @@ img {
 ========================================== */
 
 .cover-header {
-    margin-bottom: 12px;
+    margin-bottom: 13px;
+}
+
+.school-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #75684b;
+    margin-bottom: 5px;
 }
 
 .decorative-line {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 13px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .decorative-line span {
@@ -107,9 +119,9 @@ img {
 .decorative-line span::after {
     content: "";
     position: absolute;
-    top: 4px;
     left: 0;
     right: 0;
+    top: 4px;
     height: 1px;
     background: rgba(188,174,141,.5);
 }
@@ -122,22 +134,23 @@ img {
 
 .subtitle {
     font-family: "Cormorant Garamond", serif;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
 }
 
 
 /* ==========================================
-   04. DIPLOMA
+   04. DIPLOMA CARD
 ========================================== */
 
 .diploma {
     position: relative;
+    isolation: isolate;
+
     width: 100%;
     max-width: 400px;
-
-    height: 245px;
+    height: 217px !important;
 
     margin: 0 auto;
     padding: 7px;
@@ -145,7 +158,7 @@ img {
     background: var(--paper);
     border: 1px solid var(--gold);
 
-    box-shadow: 0 6px 15px rgba(0,0,0,.07);
+    box-shadow: 0 5px 14px rgba(0,0,0,.06);
 
     overflow: visible;
 
@@ -155,21 +168,36 @@ img {
 
 .diploma-content {
     position: relative;
+    z-index: 1;
+
     width: 100%;
     height: 100%;
 
     padding: 10px 14px;
 
-    border: 1px solid var(--border);
     background: var(--paper);
+    border: 1px solid var(--gold-light);
 
     text-align: center;
-    overflow: hidden;
+    overflow: hidden !important;
 }
 
 
 /* ==========================================
-   05. PORTRAIT
+   05. INVITATION NOTE
+========================================== */
+
+.invitation-note {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #8d806b;
+    margin-bottom: 5px;
+}
+
+
+/* ==========================================
+   06. PORTRAIT
 ========================================== */
 
 .portrait-wrapper {
@@ -178,7 +206,7 @@ img {
     width: 76px;
     height: 100px;
 
-    margin: 0 auto 5px;
+    margin: 0 auto 3px;
     padding: 3px;
 
     border: 1px solid var(--gold);
@@ -195,40 +223,43 @@ img {
 .photo-seal {
     position: absolute;
 
-    width: 40px;
-    height: 40px;
+    width: 39px;
+    height: 39px;
 
-    right: -19px;
-    bottom: -11px;
+    right: -18px;
+    bottom: -10px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #c9bea6;
+    border: 1px solid rgba(188,174,141,.7);
     border-radius: 50%;
 
-    background: rgba(250,248,243,.95);
-    box-shadow: 0 2px 5px rgba(0,0,0,.08);
+    background: rgba(250,248,243,.7);
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.05);
+
+    z-index: 3;
 }
 
 .photo-seal::before {
     content: "";
     position: absolute;
     inset: 5px;
-    border: 1px dashed #c9bea6;
+
+    border: 1px dashed rgba(188,174,141,.8);
     border-radius: 50%;
 }
 
 .photo-seal span {
-    font-size: 16px;
-    color: var(--gold);
+    font-size: 15px;
+    color: #b5a783;
 }
 
 
 /* ==========================================
-   06. DIPLOMA MAIN
-   BỐ TRÍ LẠI NỘI DUNG
+   07. DIPLOMA INFORMATION
 ========================================== */
 
 .diploma-main {
@@ -238,27 +269,20 @@ img {
     width: 100%;
 }
 
-.diploma-label {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #8c7951;
-}
-
 .diploma-main h1 {
     font-family: "Cormorant Garamond", serif;
     font-size: 34px;
     font-weight: 500;
     font-style: italic;
     line-height: 1.05;
-    margin: 2px 0;
+    margin: 1px 0 3px;
 }
 
 .student-code {
     font-family: "Noto Serif", serif;
     font-size: 14px;
     font-weight: 500;
-    margin-top: 3px;
+    margin-top: 2px;
 }
 
 .student-code span {
@@ -280,45 +304,37 @@ img {
 
 .degree {
     font-family: "Cormorant Garamond", serif;
-    font-size: 16px;
+    font-size: 17px;
     font-style: italic;
     color: #625b50;
 }
 
 
 /* ==========================================
-   07. DIPLOMA FOOTER
+   08. DIPLOMA FOOTER
 ========================================== */
 
 .diploma-footer {
     position: absolute;
 
-    left: 18px;
-    right: 18px;
-    bottom: 12px;
+    left: 17px;
+    right: 17px;
+    bottom: 30px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    opacity: 0;
-    visibility: hidden;
+    transform: translateY(240px);
 
     transition:
-        opacity .7s ease,
-        visibility .7s ease;
-}
-
-/* Chỉ hiện logo và chữ ký khi thiệp mở */
-
-body.is-unrolling .diploma-footer {
-    opacity: 1;
-    visibility: visible;
+        transform 1s ease,
+        opacity .5s ease;
 }
 
 .monogram {
-    width: 65px;
-    height: 65px;
+    width: 58px;
+    height: 58px;
 
     display: flex;
     align-items: center;
@@ -363,63 +379,39 @@ body.is-unrolling .diploma-footer {
 
 
 /* ==========================================
-   08. SCROLL ROLL
+   09. SCROLL PAPER
 ========================================== */
 
 .scroll-roll {
     position: absolute;
-    z-index: 10;
-
-    height: 46px;
-
-    left: -13px;
-    right: -13px;
-    bottom: -19px;
-
-    border-radius: 28px;
+    left: -8px;
+    right: -8px;
+    bottom: -17px;
+    height: 34px;
+    z-index: 30;
     border: 1px solid #c9bea6;
-
+    border-radius: 22px;
     background: linear-gradient(
         to bottom,
         #fffefb 0%,
-        #e9e4d9 40%,
+        #f5f2e9 20%,
+        #ded9cd 45%,
         #ffffff 65%,
-        #d6d0c5 100%
+        #e4dfd4 100%
     );
-
     box-shadow:
-        0 6px 10px rgba(0,0,0,.15),
-        inset 0 2px 5px white;
-
-    transition: bottom 1.5s cubic-bezier(.22,.61,.36,1);
+        0 7px 12px rgba(0,0,0,.16),
+        inset 0 3px 5px rgba(255,255,255,.95),
+        inset 0 -3px 5px rgba(160,150,130,.12);
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform .85s cubic-bezier(.4,0,.2,1), opacity .45s ease;
 }
 
 .roll-left,
-.roll-right {
-    position: absolute;
-    top: 2px;
+.roll-right { right: 2px; }
 
-    width: 23px;
-    height: 40px;
-
-    border: 2px solid #d1c4a4;
-    border-radius: 50%;
-
-    background: linear-gradient(
-        to right,
-        #eee9db,
-        #fffdf7,
-        #ded5c2
-    );
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.roll-left {
-    left: 3px;
-}
+.roll-left { left: 2px; }
 
 .roll-right {
     right: 3px;
@@ -427,74 +419,139 @@ body.is-unrolling .diploma-footer {
 
 .roll-left span,
 .roll-right span {
-    width: 12px;
+    display: block;
+    width: 11px;
     height: 25px;
     border: 1px solid #c5b68e;
     border-radius: 50%;
+    background: linear-gradient(to right, #e8e0ce, #fffdf7 55%, #e2d8c4);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.55);
 }
 
 
 /* ==========================================
-   09. RIBBON
+   10. DSO RIBBON
+   RECREATED FROM ORIGINAL CSS
 ========================================== */
 
-.ribbon {
+.dso-ribbon {
     position: absolute;
-    top: -8px;
+
+    width: 16px;
+    height: 42px;
+
+    top: -4px;
+    bottom: -4px;
+
     left: 50%;
 
     transform: translateX(-50%);
 
-    width: 30px;
-    height: 38px;
+    z-index: 32;
 
-    background: var(--burgundy);
-    border-radius: 5px;
-    z-index: 11;
+    pointer-events: none;
 }
 
-.ribbon::before,
-.ribbon::after {
-    content: "";
+/* Thân ruy băng */
+
+.dso-ribbon-band {
     position: absolute;
-    top: 31px;
 
-    width: 15px;
-    height: 23px;
+    width: 16px;
+    height: 42px;
 
-    background: var(--burgundy);
-}
-
-.ribbon::before {
+    top: 0;
     left: 0;
-    clip-path: polygon(0 0,100% 0,75% 100%,0 75%);
+
+    background: linear-gradient(
+        90deg,
+        #5e1c27 0%,
+        #7a2432 38%,
+        #7a2432 62%,
+        #5e1c27 100%
+    );
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 1px 2px rgba(42,37,33,.35);
 }
 
-.ribbon::after {
-    right: 0;
-    clip-path: polygon(0 0,100% 0,100% 75%,25% 100%);
-}
+/* Nút thắt */
 
-.ribbon span {
+.dso-ribbon-knot {
     position: absolute;
-    width: 38px;
-    height: 10px;
-    top: 16px;
-    left: -4px;
 
-    border-radius: 4px;
-    background: #8b3040;
+    width: 24px;
+    height: 13px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: #7a2432;
+
+    border-radius: 3px;
+
+    box-shadow:
+        0 1px 2px rgba(42,37,33,.4),
+        inset 0 -3px 0 rgba(42,37,33,.18);
+
+    z-index: 2;
+}
+
+/* Hai đuôi ruy băng */
+
+.dso-ribbon-tail {
+    position: absolute;
+
+    width: 7px;
+    height: 30px;
+
+    top: 50%;
+    left: 50%;
+
+    margin-left: -3.5px;
+
+    background: #5e1c27;
+
+    border-radius: 0 0 3px 3px;
+
+    transform-origin: 50% 0;
+
+    z-index: 1;
+}
+
+.dso-ribbon-tail.is-l {
+    transform: rotate(22deg);
+}
+
+.dso-ribbon-tail.is-r {
+    transform: rotate(-22deg);
+}
+
+/* Định vị nơ chính giữa cuộn giấy */
+
+.scroll-roll .dso-ribbon {
+    position: absolute;
+
+    top: -4px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 32;
 }
 
 
 /* ==========================================
-   10. EVENT INTRO
+   11. EVENT INFORMATION
 ========================================== */
 
 .event-intro {
-    margin-top: clamp(110px,17vh,145px);
+    margin-top: 105px;
     text-align: center;
-    transition: opacity .4s ease;
 }
 
 .event-intro h2 {
@@ -506,14 +563,22 @@ body.is-unrolling .diploma-footer {
 
 .event-date {
     font-family: "Noto Serif", serif;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--burgundy);
     margin-top: 5px;
 }
 
+.event-venue {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #777064;
+    margin-top: 2px;
+}
+
 
 /* ==========================================
-   11. BUTTON
+   12. OPEN BUTTON
 ========================================== */
 
 #openInvitation {
@@ -521,7 +586,7 @@ body.is-unrolling .diploma-footer {
     align-items: center;
     justify-content: center;
 
-    margin-top: 14px;
+    margin-top: 13px;
 
     min-width: 245px;
     min-height: 48px;
@@ -552,65 +617,32 @@ body.is-unrolling .diploma-footer {
     opacity: .6;
 }
 
-
-/* ==========================================
-   12. ANIMATION OPEN
-========================================== */
-
-body.is-unrolling .diploma {
-    height: 440px;
-}
-
-body.is-unrolling .scroll-roll {
-    bottom: -19px;
-}
-
-body.is-unrolling .event-intro {
-    opacity: 0;
+.ribbon-hint {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #887b65;
+    margin-top: 8px;
 }
 
 
 /* ==========================================
-   13. TRANSITION
+   14. PAGE TRANSITION
 ========================================== */
-
-body.is-transitioning .cover {
-    opacity: 0;
-    pointer-events: none;
-}
 
 .invitation {
     display: none;
+
     width: 100%;
     max-width: 650px;
+
     margin: 0 auto;
     padding: 45px 25px;
 }
 
-body.invitation-opened .cover {
-    display: none;
-}
-
-body.invitation-opened .invitation {
-    display: block;
-    animation: pageFadeIn .8s ease both;
-}
-
-@keyframes pageFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 
 /* ==========================================
-   14. INVITATION CONTENT
+   15. INVITATION SECTIONS
 ========================================== */
 
 .invitation-section {
@@ -629,6 +661,7 @@ body.invitation-opened .invitation {
 
 .paper {
     background: var(--paper);
+
     border: 1px solid #c9bea6;
 
     outline: 1px solid rgba(154,125,69,.25);
@@ -637,6 +670,7 @@ body.invitation-opened .invitation {
     padding: 30px 25px;
 
     box-shadow: 0 8px 20px rgba(0,0,0,.05);
+
     text-align: left;
 }
 
@@ -671,17 +705,9 @@ body.invitation-opened .invitation {
     color: var(--burgundy);
 }
 
-.gallery-caption {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 13px;
-    font-style: italic;
-    margin-top: 15px;
-    color: var(--muted);
-}
-
 
 /* ==========================================
-   15. GALLERY
+   16. PHOTO GALLERY
 ========================================== */
 
 .photo-gallery {
@@ -696,13 +722,21 @@ body.invitation-opened .invitation {
     object-fit: cover;
     padding: 5px;
     background: white;
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-light);
     box-shadow: 0 4px 10px rgba(0,0,0,.12);
+}
+
+.gallery-caption {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 15px;
+    color: var(--muted);
 }
 
 
 /* ==========================================
-   16. CEREMONY
+   17. CEREMONY
 ========================================== */
 
 .ceremony {
@@ -719,7 +753,7 @@ body.invitation-opened .invitation {
 }
 
 .ceremony h3 {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-light);
     padding-bottom: 12px;
 }
 
@@ -727,7 +761,7 @@ body.invitation-opened .invitation {
     display: flex;
     flex-direction: column;
     padding: 15px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-light);
 }
 
 .ceremony-date strong {
@@ -760,7 +794,7 @@ body.invitation-opened .invitation {
 
 
 /* ==========================================
-   17. CALENDAR
+   18. CALENDAR
 ========================================== */
 
 .calendar-heading {
@@ -795,19 +829,24 @@ body.invitation-opened .invitation {
 
 .selected-day::after {
     content: "";
+
     position: absolute;
+
     width: 25px;
     height: 25px;
+
     border: 1px solid var(--burgundy);
     border-radius: 50%;
+
     top: 50%;
     left: 50%;
+
     transform: translate(-50%,-50%);
 }
 
 
 /* ==========================================
-   18. PROGRAM
+   19. PROGRAM
 ========================================== */
 
 .program-subtitle {
@@ -822,7 +861,7 @@ body.invitation-opened .invitation {
     align-items: center;
     gap: 8px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-light);
 }
 
 .program-list span,
@@ -837,7 +876,7 @@ body.invitation-opened .invitation {
 
 
 /* ==========================================
-   19. LOCATION
+   20. LOCATION
 ========================================== */
 
 .location-card {
@@ -864,6 +903,7 @@ body.invitation-opened .invitation {
     font-size: 10px;
     letter-spacing: 2px;
     background: rgba(255,255,255,.7);
+    text-decoration: none;
 }
 
 .location-card > small {
@@ -873,7 +913,7 @@ body.invitation-opened .invitation {
 
 
 /* ==========================================
-   20. RSVP
+   21. RSVP FORM
 ========================================== */
 
 .paper form {
@@ -895,11 +935,9 @@ textarea {
     width: 100%;
     padding: 12px;
     margin: 8px 0;
-
     background: transparent;
     border: none;
-    border-bottom: 1px solid var(--border);
-
+    border-bottom: 1px solid var(--gold-light);
     color: var(--text);
     font-family: "Noto Serif", serif;
     font-size: 13px;
@@ -921,13 +959,10 @@ textarea {
     width: 100%;
     padding: 12px;
     margin-top: 18px;
-
     background: var(--burgundy);
     color: white;
-
     border: 1px solid var(--burgundy);
     border-radius: 30px;
-
     font-size: 11px;
     letter-spacing: 2px;
 }
@@ -942,12 +977,12 @@ textarea {
 
 
 /* ==========================================
-   21. FAQ
+   22. FAQ
 ========================================== */
 
 details {
     padding: 15px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-light);
 }
 
 summary {
@@ -963,7 +998,7 @@ details p {
 
 
 /* ==========================================
-   22. THANK YOU
+   23. THANK YOU
 ========================================== */
 
 .thank-you {
@@ -998,7 +1033,7 @@ details p {
 
 
 /* ==========================================
-   23. SCROLL REVEAL
+   24. SCROLL REVEAL
 ========================================== */
 
 .reveal {
@@ -1017,7 +1052,7 @@ details p {
 
 
 /* ==========================================
-   24. FOOTER
+   25. FOOTER
 ========================================== */
 
 .page-footer {
@@ -1031,17 +1066,17 @@ details p {
 
 
 /* ==========================================
-   25. TABLET
+   26. TABLET
 ========================================== */
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
 
     .cover-content {
         max-width: 480px;
     }
 
     .diploma {
-        max-width: 380px;
+        max-width: 400px;
     }
 
     .invitation {
@@ -1052,13 +1087,18 @@ details p {
 
 
 /* ==========================================
-   26. MOBILE
+   27. MOBILE
 ========================================== */
 
-@media (max-width:480px) {
+@media (max-width: 480px) {
 
     .cover {
         padding: 20px 22px;
+    }
+
+    .school-name {
+        font-size: 10px;
+        letter-spacing: 1.8px;
     }
 
     .subtitle {
@@ -1068,11 +1108,15 @@ details p {
 
     .diploma {
         max-width: 100%;
-        height: 235px;
+        height: 217px !important;
+    }
+.diploma-content {
+        padding-left: 10px;
+        padding-right: 10px;
     }
 
-    body.is-unrolling .diploma {
-        height: 410px;
+    .invitation-note {
+        font-size: 12px;
     }
 
     .portrait-wrapper {
@@ -1089,19 +1133,19 @@ details p {
     }
 
     .degree {
-        font-size: 14px;
-    }
-
-    .monogram {
-        width: 58px;
-        height: 58px;
-        font-size: 18px;
+        font-size: 15px;
     }
 
     .diploma-footer {
-        left: 15px;
-        right: 15px;
-        bottom: 10px;
+        left: 12px;
+        right: 12px;
+        bottom: 25px;
+    }
+
+    .monogram {
+        width: 48px;
+        height: 48px;
+        font-size: 17px;
     }
 
     .graduate-signature strong {
@@ -1109,7 +1153,7 @@ details p {
     }
 
     .event-intro {
-        margin-top: clamp(95px,14vh,120px);
+        margin-top: 95px;
     }
 
     .event-intro h2 {
@@ -1120,11 +1164,19 @@ details p {
         font-size: 12px;
     }
 
+    .event-venue {
+        font-size: 14px;
+    }
+
     #openInvitation {
         min-width: 225px;
         min-height: 45px;
         font-size: 14px;
         letter-spacing: 3px;
+    }
+
+    .ribbon-hint {
+        font-size: 11px;
     }
 
     .invitation {
@@ -1156,18 +1208,22 @@ details p {
         grid-template-columns: 22px 1fr auto;
         gap: 5px;
     }
-
 }
 
 
 /* ==========================================
-   27. SMALL MOBILE
+   28. SMALL MOBILE
 ========================================== */
 
-@media (max-width:360px) {
+@media (max-width: 360px) {
 
     .cover {
         padding: 18px;
+    }
+
+    .school-name {
+        font-size: 9px;
+        letter-spacing: 1.4px;
     }
 
     .subtitle {
@@ -1176,20 +1232,14 @@ details p {
     }
 
     .diploma {
-        height: 225px;
+        height: 217px !important;
     }
-
-    body.is-unrolling .diploma {
-        height: 390px;
-    }
-
-    .diploma-content {
-        padding-left: 9px;
-        padding-right: 9px;
-    }
-
-    .diploma-main h1 {
+.diploma-main h1 {
         font-size: 28px;
+    }
+
+    .event-intro {
+        margin-top: 85px;
     }
 
     .event-date {
@@ -1200,41 +1250,10 @@ details p {
 
 
 /* ==========================================
-   28. LOW HEIGHT SCREEN
-========================================== */
-
-@media (max-height:700px) and (min-width:481px) {
-
-    .cover {
-        padding-top: 12px;
-        padding-bottom: 12px;
-    }
-
-    .cover-header {
-        margin-bottom: 8px;
-    }
-
-    .diploma {
-        height: 220px;
-    }
-
-    .event-intro {
-        margin-top: 85px;
-    }
-
-    #openInvitation {
-        margin-top: 9px;
-        min-height: 42px;
-    }
-
-}
-
-
-/* ==========================================
    29. REDUCED MOTION
 ========================================== */
 
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
@@ -1244,4 +1263,406 @@ details p {
         animation-duration: .01ms !important;
     }
 
+}
+
+
+
+
+/* ==========================================
+   30. ISOLATED OPENING TRANSITION
+   Cover stays unchanged until the user clicks.
+========================================== */
+
+.cover-opening .scroll-roll {
+    transform: translateY(112px) scaleX(.88);
+    opacity: 0;
+}
+
+.cover-opening .dso-ribbon {
+    animation: ribbon-release .62s ease-in forwards;
+}
+
+.cover-opening .dso-ribbon-tail.is-l {
+    animation: ribbon-tail-left .48s ease-in forwards;
+}
+
+.cover-opening .dso-ribbon-tail.is-r {
+    animation: ribbon-tail-right .48s ease-in forwards;
+}
+
+.cover-opening .event-intro {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .45s ease, transform .45s ease;
+}
+
+.cover-opening .cover-content {
+    transition: transform .7s ease;
+    opacity: 1;
+    transform: translateY(-10px);
+}
+
+@keyframes ribbon-release {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0) rotate(0); }
+    45% { opacity: 1; transform: translateX(-50%) translateY(10px) rotate(-5deg); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(34px) rotate(9deg); }
+}
+
+@keyframes ribbon-tail-left {
+    to { transform: rotate(58deg) translateY(8px); opacity: .2; }
+}
+
+@keyframes ribbon-tail-right {
+    to { transform: rotate(-58deg) translateY(8px); opacity: .2; }
+}
+
+/* ==========================================
+   31. PAGE 2 — INDEPENDENT OPENED INVITATION
+   No selectors from .diploma are reused here.
+========================================== */
+
+.opened-view {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 28px 20px 56px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 25px,
+            rgba(154,125,69,.035) 26px,
+            transparent 28px
+        ),
+        var(--background);
+}
+
+.opened-view__inner {
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+
+.opened-view__header {
+    width: min(100%, 610px);
+    margin: 0 auto 22px;
+    text-align: center;
+}
+
+.opened-view__header h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(17px, 2.5vw, 23px);
+    font-weight: 600;
+    letter-spacing: .28em;
+    line-height: 1.35;
+}
+
+.opened-view__ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+    color: #8c7951;
+}
+
+.opened-view__ornament span {
+    height: 1px;
+    flex: 1;
+    background: var(--gold);
+    box-shadow: 0 4px 0 rgba(188,174,141,.45);
+}
+
+.opened-view__ornament i {
+    font-style: normal;
+    font-size: 17px;
+}
+
+.opened-sheet {
+    width: min(100%, 610px);
+    min-height: 675px;
+    margin: 0 auto;
+    padding: 10px;
+    background: #faf9f4;
+    border: 1px solid var(--gold);
+    box-shadow: 0 5px 16px rgba(48,39,24,.07);
+}
+
+.opened-sheet__inner {
+    min-height: 653px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 32px 24px;
+    border: 1px solid var(--gold-light);
+    text-align: center;
+}
+
+.opened-sheet__portrait {
+    position: relative;
+    width: 160px;
+    height: 215px;
+    padding: 4px;
+    border: 1px solid var(--gold);
+    background: #fff;
+    margin-bottom: 14px;
+}
+
+.opened-sheet__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.opened-sheet__photo-seal {
+    position: absolute;
+    right: -20px;
+    bottom: -12px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(188,174,141,.8);
+    border-radius: 50%;
+    outline: 1px dashed rgba(188,174,141,.8);
+    outline-offset: -6px;
+    background: rgba(250,248,243,.82);
+    color: #b5a783;
+    font-size: 18px;
+}
+
+.opened-sheet__degree {
+    margin-top: 2px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .23em;
+}
+
+.opened-sheet__name {
+    margin-top: 4px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(38px, 6vw, 49px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.08;
+}
+
+.opened-sheet__intro {
+    margin-top: 14px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #777064;
+}
+
+.opened-sheet__details {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px 4px;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+.opened-sheet__row {
+    display: grid;
+    grid-template-columns: auto minmax(20px, 1fr) auto;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 0;
+    text-align: left;
+}
+
+.opened-sheet__row > span {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    color: #8c7951;
+    white-space: nowrap;
+}
+
+.opened-sheet__row > i {
+    min-width: 12px;
+    border-bottom: 1px dotted #b9ad8d;
+    transform: translateY(-3px);
+}
+
+.opened-sheet__row > strong {
+    font-family: "Noto Serif", serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: right;
+}
+
+.opened-sheet__footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: 20px 4px 2px;
+}
+
+.opened-sheet__monogram {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    outline: 1px dashed var(--gold);
+    outline-offset: -7px;
+    border-radius: 50%;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    color: #74664b;
+}
+
+.opened-sheet__signature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.opened-sheet__signature small {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    letter-spacing: .2em;
+    color: #8c7951;
+}
+
+.opened-sheet__signature strong {
+    margin-top: 2px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.opened-sheet__signature span {
+    width: 105px;
+    height: 1px;
+    margin-top: 7px;
+    background: var(--gold);
+}
+
+.opened-view__event {
+    margin: 22px auto 0;
+    text-align: center;
+}
+
+.opened-view__event-label {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    color: #8c7951;
+}
+
+.opened-view__event-date {
+    margin-top: 5px;
+    color: var(--burgundy);
+    font-size: clamp(14px, 2.2vw, 18px);
+}
+
+.opened-view__event-place {
+    margin-top: 4px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #777064;
+}
+
+.reveal-piece {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .65s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal-piece.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.invitation-opened .cover {
+    display: none;
+}
+
+body.invitation-opened .opened-view {
+    display: block;
+    animation: openedPageEnter .7s ease both;
+}
+
+body.invitation-opened .invitation {
+    display: block;
+    animation: openedPageEnter .8s ease both;
+}
+
+@keyframes openedPageEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .opened-view {
+        padding: 24px 14px 42px;
+    }
+
+    .opened-view__header {
+        margin-bottom: 16px;
+    }
+
+    .opened-sheet {
+        min-height: 610px;
+        padding: 7px;
+    }
+
+    .opened-sheet__inner {
+        min-height: 594px;
+        padding: 22px 15px 18px;
+    }
+
+    .opened-sheet__portrait {
+        width: 142px;
+        height: 190px;
+    }
+
+    .opened-sheet__details {
+        margin-top: 20px;
+    }
+
+    .opened-sheet__row {
+        grid-template-columns: auto minmax(8px, 1fr) auto;
+        gap: 5px;
+    }
+
+    .opened-sheet__row > span {
+        font-size: 10px;
+    }
+
+    .opened-sheet__row > strong {
+        max-width: 190px;
+        font-size: 11px;
+    }
+
+    .opened-sheet__monogram {
+        width: 58px;
+        height: 58px;
+        font-size: 21px;
+    }
+
+    .opened-sheet__signature strong {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cover-opening .scroll-roll,
+    .cover-opening .cover-content,
+    .reveal-piece {
+        transition-duration: .01ms;
+        animation-duration: .01ms;
+    }
 }
