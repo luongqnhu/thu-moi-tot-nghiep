@@ -409,12 +409,25 @@ img {
 }
 
 .roll-left,
-.roll-right { right: 2px; }
+.roll-right {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transform: translateY(-50%);
+}
 
-.roll-left { left: 2px; }
+.roll-left {
+    left: 2px;
+    right: auto;
+}
 
 .roll-right {
     right: 3px;
+    left: auto;
 }
 
 .roll-left span,
@@ -654,9 +667,128 @@ img {
     font-family: "Cormorant Garamond", serif;
     font-size: 14px;
     letter-spacing: 5px;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 18px;
     color: #8c7951;
+}
+
+/* Tiêu đề các phần: chữ ở giữa, hai đường kẻ trang trí hai bên */
+.invitation-section > h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 18px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    line-height: 1.4;
+    color: #756747;
+}
+
+.invitation-section > h2::before,
+.invitation-section > h2::after {
+    content: "";
+    flex: 1 1 0;
+    min-width: 12px;
+    height: 1px;
+    background: var(--gold);
+    
+}
+
+/* ĐÔI LỜI: khung rộng thoáng, hai đường viền trang trí trong khung */
+/* ĐÔI LỜI: bỏ khung giấy trắng, giữ nội dung và đường kẻ trang trí */
+.paper.quote {
+    position: relative;
+    padding: 30px 28px 27px;
+    text-align: center;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.paper.quote::before,
+.paper.quote::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gold-light);
+    box-shadow: 0 4px 0 rgba(188, 174, 141, .45);
+    pointer-events: none;
+}
+
+.paper.quote::before {
+    top: 8px;
+}
+
+.paper.quote::after {
+    bottom: 8px;
+}
+
+.paper.quote p {
+    margin: 0 0 10px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.55;
+    color: #39332c;
+}
+
+.paper.quote span {
+    display: block;
+    margin-top: 19px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #756747;
+}
+
+/* Chữ cái đầu đoạn LỜI NGỎ dạng drop cap */
+.invitation-section:first-child .paper > p:first-child::first-letter {
+    float: left;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.35em;
+    font-weight: 700;
+    line-height: .82;
+    padding-right: 5px;
+    margin-top: 3px;
+    color: var(--burgundy);
+}
+
+/* Chữ ký tách thành hai dòng, căn phải */
+.letter-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin-top: 18px;
+    text-align: right;
+}
+
+.letter-signature__label {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.letter-signature__name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text);
 }
 
 .paper {
@@ -710,20 +842,137 @@ img {
    16. PHOTO GALLERY
 ========================================== */
 
+/* Album Polaroid: xếp đủ 7 ảnh thành 3 lớp mỗi bên + 1 ảnh trung tâm */
 .photo-gallery {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 10px;
+    position: relative;
+    width: min(100%, 560px);
+    height: clamp(300px, 58vw, 440px);
+    margin: 8px auto 0;
+    isolation: isolate;
 }
 
 .photo-gallery img {
-    width: 100%;
-    aspect-ratio: 3/4;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(145px, 48%, 285px);
+    height: 82%;
+    padding: 7px 7px 24px;
     object-fit: cover;
-    padding: 5px;
-    background: white;
-    border: 1px solid var(--gold-light);
-    box-shadow: 0 4px 10px rgba(0,0,0,.12);
+    background: #fffefa;
+    border: 1px solid #d8cfb9;
+    box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    cursor: zoom-in;
+    transform-origin: center center;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/* Ảnh ngoài cùng bên trái */
+.photo-gallery img:nth-child(1) {
+    z-index: 1;
+    transform: translate(-145%, -45%) rotate(-13deg) scale(.78);
+}
+
+/* Ảnh thứ hai từ trái */
+.photo-gallery img:nth-child(2) {
+    z-index: 2;
+    transform: translate(-122%, -49%) rotate(-9deg) scale(.84);
+}
+
+/* Ảnh sát bên trái ảnh chính */
+.photo-gallery img:nth-child(3) {
+    z-index: 3;
+    transform: translate(-91%, -48%) rotate(-5deg) scale(.91);
+}
+
+/* Ảnh chính ở giữa */
+.photo-gallery img:nth-child(4) {
+    z-index: 7;
+    transform: translate(-50%, -51%) rotate(3deg) scale(1);
+}
+
+/* Ảnh sát bên phải ảnh chính */
+.photo-gallery img:nth-child(5) {
+    z-index: 3;
+    transform: translate(-9%, -48%) rotate(6deg) scale(.91);
+}
+
+/* Ảnh thứ hai từ phải */
+.photo-gallery img:nth-child(6) {
+    z-index: 2;
+    transform: translate(22%, -49%) rotate(10deg) scale(.84);
+}
+
+/* Ảnh ngoài cùng bên phải */
+.photo-gallery img:nth-child(7) {
+    z-index: 1;
+    transform: translate(45%, -45%) rotate(13deg) scale(.78);
+}
+
+/* Khi di chuột/chọn bằng bàn phím, ảnh được đưa lên trên cùng */
+.photo-gallery img:hover,
+.photo-gallery img:focus-visible {
+    z-index: 20;
+    transform: translate(-50%, -58%) rotate(0deg) scale(1.08);
+    box-shadow: 0 16px 30px rgba(0,0,0,.25);
+    outline: none;
+}
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 70px;
+    background: rgba(20, 18, 16, .92);
+    backdrop-filter: blur(5px);
+}
+.gallery-lightbox.is-open { display: flex; }
+.gallery-lightbox__image {
+    display: block;
+    max-width: min(82vw, 900px);
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    padding: 10px 10px 34px;
+    background: #fffefa;
+    box-shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+.gallery-lightbox__close,
+.gallery-lightbox__prev,
+.gallery-lightbox__next {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font: 28px/1 Arial, sans-serif;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.gallery-lightbox__close:hover,
+.gallery-lightbox__prev:hover,
+.gallery-lightbox__next:hover { background: rgba(255,255,255,.25); transform: scale(1.06); }
+.gallery-lightbox__close { top: 18px; right: 20px; }
+.gallery-lightbox__prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.gallery-lightbox__next { right: 18px; top: 50%; transform: translateY(-50%); }
+.gallery-lightbox__counter {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
 .gallery-caption {
@@ -800,9 +1049,17 @@ img {
 .calendar-heading {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    align-items: center;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    font-weight: 600;
     letter-spacing: 2px;
+
+    padding-bottom: 12px;
     margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--gold-light);
 }
 
 .calendar-grid {
@@ -1191,13 +1448,57 @@ details p {
         padding: 22px 18px;
     }
 
+    .invitation-section > h2 {
+        gap: 9px;
+        font-size: 13px;
+        letter-spacing: 3.5px;
+        margin-bottom: 15px;
+    }
+
+    .paper.quote {
+        padding: 27px 16px 25px;
+    }
+
+    .paper.quote p {
+        font-size: 19px;
+        line-height: 1.5;
+        margin-bottom: 8px;
+    }
+
+    .paper.quote span {
+        margin-top: 16px;
+        font-size: 10px;
+        letter-spacing: 2.2px;
+    }
+
+    .invitation-section:first-child > h2 {
+        gap: 10px;
+        letter-spacing: 3.5px;
+    }
+
+    .letter-signature__name {
+        font-size: 23px;
+    }
+
     .paper p {
         font-size: 12px;
     }
 
     .photo-gallery {
-        gap: 6px;
+        width: 100%;
+        height: 310px;
     }
+
+    .photo-gallery img {
+        width: 52%;
+        height: 78%;
+        padding: 5px 5px 20px;
+    }
+
+    .gallery-lightbox { padding: 55px 42px; }
+    .gallery-lightbox__image { max-width: 88vw; max-height: 78vh; }
+    .gallery-lightbox__prev { left: 5px; }
+    .gallery-lightbox__next { right: 5px; }
 
     .calendar-grid {
         gap: 12px 2px;
@@ -1269,52 +1570,91 @@ details p {
 
 
 /* ==========================================
-   30. ISOLATED OPENING TRANSITION
-   Cover stays unchanged until the user clicks.
+   30. DIPLOMA SCROLL OPENING
+   Three-stage sequence:
+   1) release ribbon and lower the scroll
+   2) unroll the diploma and reveal its footer
+   3) fade the cover before showing the full invitation
 ========================================== */
 
-.cover-opening .scroll-roll {
+/* Stage 1 — ribbon releases and the bottom scroll drops. */
+body.cover-opening .scroll-roll {
     transform: translateY(112px) scaleX(.88);
     opacity: 0;
 }
 
-.cover-opening .dso-ribbon {
+body.cover-opening .dso-ribbon {
     animation: ribbon-release .62s ease-in forwards;
 }
 
-.cover-opening .dso-ribbon-tail.is-l {
+body.cover-opening .dso-ribbon-tail.is-l {
     animation: ribbon-tail-left .48s ease-in forwards;
 }
 
-.cover-opening .dso-ribbon-tail.is-r {
+body.cover-opening .dso-ribbon-tail.is-r {
     animation: ribbon-tail-right .48s ease-in forwards;
 }
 
-.cover-opening .event-intro {
+body.cover-opening .cover-content {
+    transition: transform .7s ease;
+    transform: translateY(-8px);
+}
+
+/* Stage 2 — starts at the same moment as ribbon release, with no pause. */
+body.cover-rising .diploma {
+    height: 440px !important;
+    transition: height .72s cubic-bezier(.22,.61,.36,1);
+}
+
+body.cover-rising .diploma-footer {
+    transform: translateY(0);
+    opacity: 1;
+    transition:
+        transform .72s cubic-bezier(.22,.61,.36,1),
+        opacity .5s ease .18s;
+}
+
+body.cover-rising .event-intro {
     opacity: 0;
     transform: translateY(12px);
     pointer-events: none;
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+/* Stage 3 — fade the cover as the paper finishes opening. */
+body.cover-fading .cover-content {
+    opacity: 0;
+    transform: translateY(-18px);
     transition: opacity .45s ease, transform .45s ease;
 }
 
-.cover-opening .cover-content {
-    transition: transform .7s ease;
-    opacity: 1;
-    transform: translateY(-10px);
-}
-
 @keyframes ribbon-release {
-    0% { opacity: 1; transform: translateX(-50%) translateY(0) rotate(0); }
-    45% { opacity: 1; transform: translateX(-50%) translateY(10px) rotate(-5deg); }
-    100% { opacity: 0; transform: translateX(-50%) translateY(34px) rotate(9deg); }
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) rotate(0);
+    }
+    45% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(10px) rotate(-5deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(34px) rotate(9deg);
+    }
 }
 
 @keyframes ribbon-tail-left {
-    to { transform: rotate(58deg) translateY(8px); opacity: .2; }
+    to {
+        transform: rotate(58deg) translateY(8px);
+        opacity: .2;
+    }
 }
 
 @keyframes ribbon-tail-right {
-    to { transform: rotate(-58deg) translateY(8px); opacity: .2; }
+    to {
+        transform: rotate(-58deg) translateY(8px);
+        opacity: .2;
+    }
 }
 
 /* ==========================================
