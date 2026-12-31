@@ -87,7 +87,7 @@ if (rsvpForm) {
     const submitButton = rsvpForm.querySelector(".rsvp-submit");
 
     // Dán URL Web App của Google Apps Script vào hằng số này sau khi triển khai.
-    const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwj-3WJ4FhWtD9BLqG10t0_gGD-vYIHXUc4VgF-itVXOxVxZAo09q4TQExuGfg8aMRbug/exec";
+    const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwjZAaGEuAdWSAMAi6qAFC601fw1W-fK_pcmp3oafVHjnkYHgFQ0w_8ZyyDskrSIZHhow/exec";
 
     attendanceButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -131,10 +131,22 @@ if (rsvpForm) {
 
         submitButton.disabled = true;
         status.textContent = "Đang gửi xác nhận...";
+        const arrivalTime = attendance === "Không tham dự"
+            ? ""
+            : (arrivalTimeInput ? arrivalTimeInput.value.trim() : "");
+
+        if (attendance !== "Không tham dự" && !arrivalTime) {
+            status.textContent = "Vui lòng chọn khung giờ dự kiến tham dự.";
+            arrivalTimeInput.focus();
+            submitButton.disabled = false;
+            return;
+        }
+
         const payload = new URLSearchParams({
             name: guestName,
             attendance,
             guestCount: String(guestCount),
+            arrivalTime: arrivalTime,
             page: window.location.href
         });
 
@@ -163,19 +175,59 @@ if (rsvpForm) {
 }
 
 const sendMessageButton = document.getElementById("sendMessage");
+
 if (sendMessageButton) {
-    sendMessageButton.addEventListener("click", () => {
-        const messageInput = document.getElementById("guestMessage");
+    const messageInput = document.getElementById("guestMessage");
+
+    // Dùng cùng URL Web App với chức năng RSVP.
+    const GOOGLE_SHEETS_WEB_APP_URL =
+        "https://script.google.com/macros/s/AKfycbwjZAaGEuAdWSAMAi6qAFC601fw1W-fK_pcmp3oafVHjnkYHgFQ0w_8ZyyDskrSIZHhow/exec";
+
+    sendMessageButton.addEventListener("click", async () => {
         if (!messageInput) return;
 
         const message = messageInput.value.trim();
+
         if (!message) {
             alert("Bạn hãy nhập lời chúc trước nhé!");
+            messageInput.focus();
             return;
         }
 
-        alert("Cảm ơn bạn đã gửi lời chúc!");
-        messageInput.value = "";
+        if (message.length > 2000) {
+            alert("Lời chúc không được vượt quá 2000 ký tự.");
+            messageInput.focus();
+            return;
+        }
+
+        sendMessageButton.disabled = true;
+        sendMessageButton.textContent = "ĐANG GỬI...";
+
+        const payload = new URLSearchParams({
+            type: "guestbook",
+            message: message,
+            page: window.location.href
+        });
+
+        try {
+            await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                body: payload
+            });
+
+            
+
+            messageInput.value = "";
+
+        } catch (error) {
+            alert("Chưa gửi được lời chúc. Vui lòng thử lại.");
+            console.error("Guestbook error:", error);
+
+        } finally {
+            sendMessageButton.disabled = false;
+            sendMessageButton.textContent = "GỬI LỜI CHÚC";
+        }
     });
 }
 
