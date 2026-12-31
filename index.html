@@ -198,7 +198,7 @@
 
                     <p class="opened-sheet__degree">LỄ TỐT NGHIỆP</p>
                     <h1 class="opened-sheet__name">Quỳnh Như</h1>
-                    <p class="opened-sheet__intro">Bốn năm khép lại trong một khoảnh khắc chuyển giao.</p>
+                    <p class="opened-sheet__intro">Bốn năm khép lại trong một khoảnh khắc chuyển tua.</p>
 
                     <div class="opened-sheet__details" aria-label="Thông tin tốt nghiệp">
                         <div class="opened-sheet__row">
@@ -495,17 +495,27 @@
 
                 <p>56 Hoàng Diệu 2</p>
 
-                <div class="map-placeholder">
+            <div class="map-placeholder">
+                <iframe
+                    src="https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ng%C3%A2n%20h%C3%A0ng%20TP.HCM%2C%2056%20%C4%90%C6%B0%E1%BB%9Dng%20Ho%C3%A0ng%20Di%E1%BB%87u%202%2C%20Th%E1%BB%A7%20%C4%90%E1%BB%A9c%2C%20TP.HCM&z=17&output=embed"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Trường Đại học Ngân hàng TP.HCM - Cơ sở Hoàng Diệu">
+                </iframe>
 
-                    <a
-                        href="https://www.google.com/maps/search/?api=1&query=56+Hoang+Dieu+2"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        CHỈ ĐƯỜNG
-                    </a>
+                <a
+                    href="https://www.google.com/maps/dir/?api=1&destination=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ng%C3%A2n%20h%C3%A0ng%20TP.HCM%2C%2056%20%C4%90%C6%B0%E1%BB%9Dng%20Ho%C3%A0ng%20Di%E1%BB%87u%202%2C%20Th%E1%BB%A7%20%C4%90%E1%BB%A9c%2C%20TP.HCM"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    CHỈ ĐƯỜNG
+                </a>
+            </div>
 
-                </div>
+
 
                 <small>
                     Chạm vào chỉ đường để mở bản đồ.
@@ -543,33 +553,41 @@
                         required
                     >
 
-                    <label for="attendance">
-                        BẠN SẼ THAM DỰ?
-                    </label>
+                    <fieldset class="attendance-fieldset">
+                        <legend>BẠN SẼ THAM DỰ?</legend>
 
-                    <select id="attendance" required>
+                        <input type="hidden" id="attendance" name="attendance" value="">
 
-                        <option value="">
-                            Chọn câu trả lời
-                        </option>
+                        <div class="attendance-options" role="group" aria-label="Chọn câu trả lời tham dự">
+                            <button type="button" class="attendance-option" data-attendance="Tham dự" aria-pressed="false">Tham dự</button>
+                            <button type="button" class="attendance-option" data-attendance="Không tham dự" aria-pressed="false">Không tham dự</button>
+                            <button type="button" class="attendance-option" data-attendance="Chưa chắc" aria-pressed="false">Chưa chắc</button>
+                        </div>
+                    </fieldset>
 
-                        <option value="Tham dự">
-                            Tham dự
-                        </option>
+                    <div class="guest-count-row">
+                        <label for="guestCount">SỐ NGƯỜI THAM DỰ</label>
+                        <input type="number" id="guestCount" name="guestCount" min="1" max="20" value="1" required>
+                    </div>
 
-                        <option value="Không tham dự">
-                            Không tham dự
-                        </option>
 
-                        <option value="Chưa chắc">
-                            Chưa chắc
-                        </option>
+                    <div class="rsvp-field">
+                        <label for="arrivalTime">KHUNG GIỜ THAM DỰ</label>
+                        <input
+                            type="time"
+                            id="arrivalTime"
+                            name="arrivalTime"
+                            value="13:00"
+                            required
+                        >
+                    </div>
 
-                    </select>
-
-                    <button type="submit">
+                    
+                    <button type="submit" class="rsvp-submit">
                         GỬI XÁC NHẬN
                     </button>
+
+                    <p id="rsvpStatus" class="rsvp-status" role="status" aria-live="polite"></p>
 
                 </form>
 

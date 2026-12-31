@@ -79,21 +79,86 @@ if (openButton && cover && openedInvitation && invitation) {
 
 const rsvpForm = document.getElementById("rsvpForm");
 if (rsvpForm) {
-    rsvpForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const guestName = document.getElementById("guestName");
-        const attendance = document.getElementById("attendance");
-        if (!guestName || !attendance) return;
+    const attendanceInput = document.getElementById("attendance");
+    const attendanceButtons = Array.from(rsvpForm.querySelectorAll("[data-attendance]"));
+    const guestCountInput = document.getElementById("guestCount");
+    const arrivalTimeInput = document.getElementById("arrivalTime");
+    const status = document.getElementById("rsvpStatus");
+    const submitButton = rsvpForm.querySelector(".rsvp-submit");
 
-        const name = guestName.value.trim();
-        const answer = attendance.value;
-        if (!name || !answer) {
-            alert("Vui lòng điền đầy đủ thông tin!");
+    // Dán URL Web App của Google Apps Script vào hằng số này sau khi triển khai.
+    const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwj-3WJ4FhWtD9BLqG10t0_gGD-vYIHXUc4VgF-itVXOxVxZAo09q4TQExuGfg8aMRbug/exec";
+
+    attendanceButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const selected = button.dataset.attendance;
+            attendanceInput.value = selected;
+            attendanceButtons.forEach((item) => {
+                const isSelected = item === button;
+                item.classList.toggle("is-selected", isSelected);
+                item.setAttribute("aria-pressed", String(isSelected));
+            });
+
+            if (selected === "Không tham dự") {
+                guestCountInput.value = "0";
+                guestCountInput.disabled = true;
+            } else {
+                guestCountInput.disabled = false;
+                if (Number(guestCountInput.value) < 1) guestCountInput.value = "1";
+            }
+        });
+    });
+
+    rsvpForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const guestName = document.getElementById("guestName").value.trim();
+        const attendance = attendanceInput.value;
+        const guestCount = attendance === "Không tham dự" ? 0 : Number(guestCountInput.value);
+
+        if (!guestName || !attendance) {
+            status.textContent = "Vui lòng nhập tên và chọn câu trả lời tham dự.";
+            return;
+        }
+        if (attendance !== "Không tham dự" && (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 20)) {
+            status.textContent = "Số người tham dự phải từ 1 đến 20.";
+            guestCountInput.focus();
+            return;
+        }
+        if (GOOGLE_SHEETS_WEB_APP_URL === "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
+            status.textContent = "Giao diện đã sẵn sàng. Cần dán URL Google Apps Script để lưu dữ liệu.";
             return;
         }
 
-        alert("Cảm ơn " + name + " đã gửi xác nhận!\nPhản hồi: " + answer);
-        rsvpForm.reset();
+        submitButton.disabled = true;
+        status.textContent = "Đang gửi xác nhận...";
+        const payload = new URLSearchParams({
+            name: guestName,
+            attendance,
+            guestCount: String(guestCount),
+            page: window.location.href
+        });
+
+        try {
+            // no-cors avoids a browser preflight; Apps Script receives the form body.
+            await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                body: payload
+            });
+            status.textContent = "Đã gửi xác nhận. Cảm ơn bạn!";
+            rsvpForm.reset();
+            attendanceInput.value = "";
+            attendanceButtons.forEach((item) => {
+                item.classList.remove("is-selected");
+                item.setAttribute("aria-pressed", "false");
+            });
+            guestCountInput.disabled = false;
+            guestCountInput.value = "1";
+        } catch (error) {
+            status.textContent = "Chưa gửi được. Vui lòng kiểm tra kết nối và thử lại.";
+        } finally {
+            submitButton.disabled = false;
+        }
     });
 }
 
